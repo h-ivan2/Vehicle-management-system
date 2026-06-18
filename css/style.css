@@ -1,0 +1,727 @@
+/* ─────────────────────────────────────────────
+   MAGERWA  —  Design System
+   Clean government logistics dashboard.
+   Palette: deep forest green + off-white + slate.
+   Signature: left-bordered stat cards + pill nav active state.
+───────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --green-900: #0f4c2a;
+  --green-700: #1b6b3a;
+  --green-500: #22a15a;
+  --green-300: #6dd49a;
+  --green-100: #e8f5ee;
+  --green-50:  #f3faf6;
+
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-500: #64748b;
+  --slate-300: #cbd5e1;
+  --slate-100: #f1f5f9;
+  --slate-50:  #f8fafc;
+  --white:     #ffffff;
+
+  --danger:    #dc2626;
+  --danger-bg: #fef2f2;
+  --success-bg:#f0fdf4;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-xs: 0 1px 3px rgba(15,76,42,.06);
+  --shadow-sm: 0 2px 8px rgba(15,76,42,.08);
+  --shadow-md: 0 8px 24px rgba(15,76,42,.10);
+  --shadow-lg: 0 16px 40px rgba(15,76,42,.12);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* ── Reset / Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--slate-50);
+  color: var(--slate-900);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--slate-900);
+  line-height: 1.25;
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--slate-100);
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  color: var(--green-700);
+}
+
+/* ── Navbar ── */
+.mg-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-100);
+  box-shadow: var(--shadow-xs);
+  padding: 0;
+}
+
+.mg-nav .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0;
+  text-decoration: none;
+}
+
+.mg-brand-mark {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--green-900), var(--green-500));
+  color: var(--white);
+  font-weight: 800;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.mg-brand-text {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--slate-900);
+  letter-spacing: -0.02em;
+}
+
+.mg-brand-text span {
+  color: var(--green-700);
+}
+
+.mg-nav .navbar-nav {
+  gap: 2px;
+}
+
+.mg-nav .nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--slate-500);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mg-nav .nav-link i {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.mg-nav .nav-link:hover {
+  background: var(--green-50);
+  color: var(--green-700);
+}
+
+.mg-nav .nav-link.nav-active {
+  background: var(--green-100);
+  color: var(--green-700);
+  font-weight: 600;
+}
+
+.mg-nav .nav-link.nav-active i {
+  opacity: 1;
+}
+
+.mg-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+}
+
+.mg-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-900), var(--green-500));
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mg-user-pill span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--green-700);
+}
+
+/* ── Page wrapper ── */
+.mg-page {
+  min-height: calc(100vh - 64px);
+  padding-bottom: 3rem;
+}
+
+/* ── Page header strip ── */
+.mg-page-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-100);
+  padding: 1.5rem 0 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.mg-page-header .eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green-500);
+  margin-bottom: 0.25rem;
+}
+
+.mg-page-header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.mg-page-header p {
+  font-size: 0.875rem;
+  color: var(--slate-500);
+  margin: 0.25rem 0 0;
+}
+
+/* ── Stat cards ── */
+.mg-stat {
+  background: var(--white);
+  border: 1px solid var(--slate-100);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+  border-left: 4px solid var(--green-300);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.mg-stat:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.mg-stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--slate-500);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mg-stat-label i {
+  color: var(--green-500);
+  font-size: 0.75rem;
+}
+
+.mg-stat-num {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--green-700);
+  letter-spacing: -0.03em;
+}
+
+.mg-stat:nth-child(2) { border-left-color: var(--green-500); }
+.mg-stat:nth-child(3) { border-left-color: var(--green-900); }
+
+/* ── Cards ── */
+.mg-card {
+  background: var(--white);
+  border: 1px solid var(--slate-100);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.mg-card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--slate-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mg-card-header h5 {
+  font-size: 0.9375rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mg-card-header h5 i {
+  color: var(--green-500);
+  font-size: 0.875rem;
+}
+
+.mg-card-body {
+  padding: 1.5rem;
+}
+
+/* ── Menu items (dashboard) ── */
+.mg-menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-100);
+  background: var(--white);
+  text-decoration: none;
+  color: var(--slate-900);
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.mg-menu-link:hover {
+  border-color: var(--green-300);
+  background: var(--green-50);
+  color: var(--green-700);
+  transform: translateX(3px);
+  box-shadow: var(--shadow-xs);
+  text-decoration: none;
+}
+
+.mg-menu-link:last-child { margin-bottom: 0; }
+
+.mg-menu-link .left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mg-menu-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-700);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.mg-menu-link:hover .mg-menu-icon {
+  background: var(--green-100);
+  color: var(--green-900);
+}
+
+.mg-arrow {
+  color: var(--slate-300);
+  font-size: 0.75rem;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.mg-menu-link:hover .mg-arrow {
+  color: var(--green-500);
+  transform: translateX(3px);
+}
+
+/* ── Forms ── */
+.mg-form-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-500);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.form-control, .form-select {
+  border: 1.5px solid var(--slate-200, #e2e8f0);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.875rem;
+  font-size: 0.9rem;
+  background: var(--slate-50);
+  color: var(--slate-900);
+  font-family: var(--font-sans);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+
+.form-control:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--green-500);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(34,161,90,0.12);
+  color: var(--slate-900);
+}
+
+.form-control::placeholder { color: var(--slate-300); }
+
+textarea.form-control { resize: vertical; min-height: 80px; }
+
+/* ── Buttons ── */
+.btn-mg-primary {
+  background: linear-gradient(135deg, var(--green-900), var(--green-500));
+  color: var(--white) !important;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(15,76,42,.25);
+  transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-mg-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(15,76,42,.3);
+  color: var(--white) !important;
+}
+
+.btn-mg-secondary {
+  background: var(--white);
+  color: var(--slate-700) !important;
+  border: 1.5px solid var(--slate-200, #e2e8f0);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.25rem;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-mg-secondary:hover {
+  border-color: var(--green-300);
+  background: var(--green-50);
+  color: var(--green-700) !important;
+}
+
+.btn-mg-danger {
+  background: var(--white);
+  color: var(--danger) !important;
+  border: 1.5px solid #fca5a5;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.85rem;
+  transition: background 0.15s, border-color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-mg-danger:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger) !important;
+}
+
+/* Alias for header.php Sign Up */
+.btn-mint {
+  background: linear-gradient(135deg, var(--green-900), var(--green-500));
+  color: var(--white) !important;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.45rem 1rem;
+  transition: opacity 0.15s;
+}
+.btn-mint:hover { opacity: 0.88; color: var(--white) !important; }
+
+/* ── Alerts ── */
+.mg-alert {
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-left: 3px solid;
+}
+
+.mg-alert-success {
+  background: var(--success-bg);
+  color: #166534;
+  border-left-color: var(--green-500);
+}
+
+.mg-alert-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-left-color: var(--danger);
+}
+
+/* ── Tables ── */
+.mg-table-wrap {
+  background: var(--white);
+  border: 1px solid var(--slate-100);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.mg-table-wrap .table-header {
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--slate-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mg-table-wrap .table-header h6 {
+  margin: 0;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mg-table-wrap .table-header h6 i {
+  color: var(--green-500);
+  font-size: 0.8rem;
+}
+
+.mg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.mg-table thead th {
+  padding: 0.7rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--slate-500);
+  background: var(--slate-50);
+  border-bottom: 1px solid var(--slate-100);
+  white-space: nowrap;
+}
+
+.mg-table tbody tr {
+  border-bottom: 1px solid var(--slate-50);
+  transition: background 0.12s;
+}
+
+.mg-table tbody tr:last-child { border-bottom: none; }
+
+.mg-table tbody tr:hover { background: var(--green-50); }
+
+.mg-table tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  color: var(--slate-700);
+}
+
+.mg-table .td-name {
+  font-weight: 600;
+  color: var(--slate-900);
+}
+
+.mg-table .td-muted {
+  font-size: 0.8rem;
+  color: var(--slate-500);
+}
+
+/* ── Tracking badge ── */
+.mg-track-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  color: var(--green-700);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+/* ── Pagination ── */
+.mg-pagination {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.mg-pagination a, .mg-pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--slate-100);
+  background: var(--white);
+  color: var(--slate-700);
+  transition: all 0.12s;
+}
+
+.mg-pagination a:hover {
+  background: var(--green-50);
+  border-color: var(--green-300);
+  color: var(--green-700);
+}
+
+.mg-pagination .active {
+  background: var(--green-700);
+  border-color: var(--green-700);
+  color: var(--white) !important;
+}
+
+.mg-pagination .disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ── Auth card ── */
+.mg-auth-wrap {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.mg-auth-card {
+  background: var(--white);
+  border: 1px solid var(--slate-100);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.mg-auth-logo {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--green-900), var(--green-500));
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.1rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── Form card (manage pages) ── */
+.mg-form-card {
+  background: var(--white);
+  border: 1px solid var(--slate-100);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1.75rem;
+}
+
+.mg-form-card .form-card-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green-500);
+  margin-bottom: 0.2rem;
+}
+
+/* ── Footer ── */
+.mg-footer {
+  border-top: 1px solid var(--slate-100);
+  background: var(--white);
+  padding: 1.25rem 0;
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--slate-500);
+}
+
+.mg-footer strong { color: var(--slate-700); }
+
+/* ── Divider ── */
+.mg-divider {
+  height: 1px;
+  background: var(--slate-100);
+  margin: 1.5rem 0;
+}
+
+/* ── Empty state ── */
+.mg-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--slate-500);
+}
+
+.mg-empty i {
+  font-size: 2rem;
+  color: var(--slate-300);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.mg-empty p { margin: 0; font-size: 0.875rem; }
+
+/* ── Responsive navbar ── */
+@media (max-width: 991.98px) {
+  .mg-nav .navbar-collapse {
+    border-top: 1px solid var(--slate-100);
+    padding: 0.75rem 0;
+    margin-top: 0.25rem;
+  }
+  .mg-nav .nav-link {
+    padding: 0.55rem 0.75rem;
+  }
+  .mg-user-area {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--slate-100);
+    margin-top: 0.25rem;
+  }
+}
